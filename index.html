@@ -36,12 +36,12 @@ footer{text-align:center;padding:26px;color:#718096;font-size:13px}
 <h1>Your Intelligent<br>Digital Assistant.</h1>
 <p class="lead">HOPE AI is being developed to make useful artificial intelligence more accessible — starting in Uganda, with a vision to serve people everywhere.</p>
 <p style="color:#64748b;font-size:14px">Inform. Create. Learn. Connect.</p></div>
-<section class="panel" id="preview"><h2>HOPE AI preview</h2><p>Explore the planned assistant experience. Live AI responses are not enabled in this preview yet.</p>
-<div class="status"><span class="dot"></span> AI engine connection pending</div>
+<section class="panel" id="preview"><h2>HOPE AI preview</h2><p>Send a question to HOPE AI. The secure backend requires an administrator-configured API key.</p>
+<div class="status" id="status"><span class="dot"></span> Secure AI service · activation check required</div>
 <label for="question" style="display:block;font-weight:700;margin:18px 0 8px">What would you like HOPE AI to help with?</label>
 <textarea id="question" placeholder="Type a sample question…"></textarea>
-<button id="previewBtn" type="button">Preview interface</button>
-<div id="reply" class="notice" aria-live="polite">This is a visual preview only. Your text stays in this browser and is not sent to a server.</div>
+<button id="previewBtn" type="button">Send message</button>
+<div id="reply" class="notice" aria-live="polite">Do not enter passwords, payment details, or other sensitive information.</div>
 </section></section>
 <section class="features">
 <div class="feature"><h3>Helpful answers</h3><p>A planned assistant for everyday questions, learning and problem-solving.</p></div>
@@ -52,11 +52,16 @@ footer{text-align:center;padding:26px;color:#718096;font-size:13px}
 <footer>© <span id="year"></span> HOPE AI. All rights reserved. · Preview version</footer>
 <script>
 document.getElementById('year').textContent=new Date().getFullYear();
-document.getElementById('previewBtn').addEventListener('click',()=>{
- const q=document.getElementById('question').value.trim();
- document.getElementById('reply').textContent=q
- ? 'Preview received locally. The live AI service is not connected yet, so no AI-generated answer has been produced.'
- : 'Enter a sample question to preview the interface. No information is sent.';
+document.getElementById('previewBtn').addEventListener('click',async()=>{
+ const q=document.getElementById('question').value.trim(), reply=document.getElementById('reply'), btn=document.getElementById('previewBtn');
+ if(!q){reply.textContent='Please enter a message.';return;}
+ btn.disabled=true;btn.textContent='Thinking…';reply.textContent='Connecting securely…';
+ try{
+  const response=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:q})});
+  const data=await response.json();if(!response.ok)throw new Error(data.error||'Service unavailable.');
+  reply.textContent=data.answer;document.getElementById('status').innerHTML='<span class="dot" style="background:#24965b"></span> AI service responded';
+ }catch(error){reply.textContent=error.message;}
+ finally{btn.disabled=false;btn.textContent='Send message';}
 });
 </script>
 </body></html>
