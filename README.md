@@ -1,25 +1,19 @@
-# HOPE AI — Public Preview
+# HOPE AI
 
-A mobile-first public preview site for HOPE AI.
+Mobile-first public preview and secure chat API foundation.
 
-## Current status
-- Static preview website.
-- No live AI model connection yet.
-- The preview textarea runs locally in the browser and does not send or store user messages.
-- No accounts, user data collection, payments, or production API credentials are configured.
+## Production URL
+https://hope-ai-762121264.vercel.app
 
-## Deploy on Render
-- Runtime: Static site
-- Branch: main
-- Build command: echo "Static preview ready"
-- Publish directory: .
+## Activate chat
+In Vercel project Settings → Environment Variables, add:
+- `OPENAI_API_KEY` — create a key in the OpenAI Platform and enter it directly in Vercel. Never commit it to GitHub or paste it into chat.
+- Optional `OPENAI_MODEL` — defaults to `gpt-4.1-mini`.
 
-## Next production steps
-1. Select and configure an AI provider.
-2. Build a secure server-side API; never expose provider keys in browser code.
-3. Add authentication, abuse protection, privacy notice, moderation and rate limits.
-4. Add persistent storage only after privacy and retention decisions.
-5. Test accessibility, security, reliability and mobile performance.
-6. Register and connect the chosen domain.
+Redeploy after saving the variable. The serverless endpoint checks messages with OpenAI Moderation before requesting an answer. It does not save chat history. This initial implementation still needs durable rate limiting, monitoring, security review, privacy notice, and full safety testing before broad public promotion.
 
-Do not describe this preview as a functioning AI assistant until the model backend has been connected and tested.
+## TinyFish
+Not connected. A separate authorized credential and integration are required; do not expose credentials in browser code.
+
+## Privacy
+When chat is activated, messages are sent to OpenAI for moderation and response generation. Publish a complete privacy and retention notice before inviting public users.
